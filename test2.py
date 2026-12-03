@@ -1,6 +1,6 @@
 import json
 import asyncio
-from enkard.enkacard.utils.create_banner_one import generationOne
+from enkard.utils.create_banner_one import generationOne
 from enka import GenshinClient, gi
 from enkard.encbanner import CreateBanner
 
@@ -8,7 +8,7 @@ async def main() -> None:
     async with GenshinClient(gi.Language.ENGLISH) as client:
         response = await client.fetch_showcase(1817389136)
         data = response.model_dump()
-        response = CreateBanner(data=data, akasha=True, custom_image={"Skirk":"https://skirk.png"}).generate()
+        response = CreateBanner(data=data, akasha=True).generate()
         with open("test_result.json", "w", encoding="utf-8") as f:
                     json.dump(response, f, indent=4, ensure_ascii=False)
                     
