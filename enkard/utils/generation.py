@@ -1,7 +1,7 @@
 # Copyright 2022 DEViantUa <t.me/deviant_ua>
 # All rights reserved.
 from PIL import Image, ImageChops,ImageFilter
-from enkard.enkacard.utils import open_file
+from enkard.utils import open_file
 from .options import *
 from .gradient import userAdaptGrandient, colorBg
 import os
