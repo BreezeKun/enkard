@@ -1,9 +1,9 @@
 import json
 import asyncio
 
-from enkard.enkacard.utils.create_banner_one import generationOne
+from enkard.utils.create_banner_one import generationOne
 from enka import GenshinClient, gi
-from enkard.enkacard.encbanner import CreateBanner
+from enkard.encbanner import CreateBanner
 
 
 async def main() -> None:
