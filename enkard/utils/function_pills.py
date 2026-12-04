@@ -39,9 +39,6 @@ async def imagSize(link = "", image = None, fixed_width = 0, size = None):
             new_image = imgs.resize((fixed_width, height), Image.LANCZOS)
         else:
             new_image = imgs.resize((fixed_width,fixed_width))
-    # Downloaded/asset images aren't guaranteed to already be RGBA (some source
-    # PNGs are RGB or palette mode), and Pillow's alpha_composite requires an
-    # exact mode match between the two images being combined.
     return new_image.convert("RGBA")
 
 async def imgD(link = ""):
