@@ -9,7 +9,7 @@ pip install git+https://github.com/BreezeKun/enkard.git
 ```python
 import json
 import asyncio
-from enkard.enkacard.utils.create_banner_one import generationOne
+from enkard.utils.create_banner_one import generationOne
 from enka import GenshinClient, gi
 from enkard.encbanner import CreateBanner
 
