@@ -1,14 +1,8 @@
-# Copyright 2022 DEViantUa <t.me/deviant_ua>
-# All rights reserved.
 from PIL import Image, ImageChops,ImageFilter
 from enkard.utils import open_file
 from .options import *
 from .gradient import userAdaptGrandient, colorBg
 import os
-# NOTE: this used to say .replace("utils","assets") (plural), but open_file.py's
-# `assets` path points at a folder literally named "asset" (singular) - that
-# mismatch meant every getIconAdd()/openImageElement() call was reading from a
-# folder that doesn't exist. Fixed to match open_file.py.
 path = os.path.dirname(__file__).replace("utils","assets")
 
 
@@ -90,8 +84,6 @@ def maskaAdd(element,charter, teample = 1):
         bg.alpha_composite(charter,(-734,-134))
         im = Image.composite(bg, bgUP, open_file.MaskaBgTeampleOne.convert('L'))
         bg.alpha_composite(im,(0,0))
-        # NOTE: the original never returned `bg` here, so every caller received
-        # None. Fixed so create_picture()/generationOne() get an actual image back.
         return bg
 
 
@@ -153,7 +145,6 @@ def getIconAdd(name, icon = False, size = None, is_percentage = False, element =
     else:
         filename = STAT_ICON_MAP.get((name, bool(is_percentage)))
         if not filename:
-            # fall back to the non-percent icon if only that variant is mapped
             filename = STAT_ICON_MAP.get((name, False))
 
     if not filename:
