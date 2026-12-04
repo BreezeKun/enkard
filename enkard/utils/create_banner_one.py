@@ -22,7 +22,6 @@ from .function_pills import imgD, imagSize, centrText
 from .options import *
 from . import open_file
 
-# project root, two levels above this file (.../<package>/utils/create_banner_one.py)
 path = str(Path(__file__).resolve().parent.parent.parent)
 
 
