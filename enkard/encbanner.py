@@ -5,11 +5,17 @@ import curl_cffi
 
 
 class GenereteData:
-    def __init__(self, data: dict, custom_image:Optional[dict], akasha_data:Optional[dict]):
+    def __init__(
+        self,
+        data: dict,
+        custom_image: Optional[dict] = None,
+        akasha_data: Optional[dict] = None
+    ):
         self.data = data or {}
         self.custom_image = custom_image
         self.main_data = {}
         self.akasha_data = akasha_data
+        self.player_data = {}
 
     def gen_character(self):
         calculated_types = {
@@ -242,7 +248,34 @@ class GenereteData:
                 self.main_data[name] = data
 
         return self.main_data
+    
+    def generate_info(self):
+        player = self.data["player"]
+        self.player_data["uid"] = self.data["uid"]
+        self.player_data["nickname"] = player["nickname"]
+        self.player_data["signature"] = player["signature"]
+        self.player_data["level"] = player["level"]
+        self.player_data["world_level"] = player["world_level"]
 
+        self.player_data["achievements"] = player["achievements"]
+        self.player_data["namecard"] = player["namecard"]["full"]
+        self.player_data["profile_picture"] = player["profile_picture_icon"]["circle"]
+
+        self.player_data["abyss_floor"] = player["abyss_floor"]
+        self.player_data["abyss_level"] = player["abyss_level"]
+        self.player_data["abyss_stars"] = player["abyss_stars"]
+
+        self.player_data["theater_stars"] = player["theater_stars"]
+        self.player_data["theater_act"] = player["theater_act"]
+
+        self.player_data["stygian_difficulty"] = player["stygian_difficulty"]
+        self.player_data["stygian_clear_time"] = player["stygian_clear_time"]
+
+        self.player_data["max_friendship"] = player["max_friendship_character_count"]
+
+        self.player_data["showcase_characters"] = player["showcase_characters"]
+        print(self.player_data)
+        return self.player_data
 def get_akasha(uid):
     url = f"https://akasha.cv/api/getCalculationsForUser/{uid}"
 
@@ -295,6 +328,23 @@ class CreateBanner:
             custom_image=self.custom_image,
             akasha_data=akasha_data
         ).gen_character()
+
+    def generate(self, banner_id: Optional[int] = 1):
+        return self.generated_data
+
+class  GenrateInfo:
+    def __init__(
+        self,
+        data: dict,
+        lang: Optional[str] = "en",
+    ):
+        self.data = data
+        self.lang = lang
+
+
+        self.generated_data = GenereteData(
+            data=self.data,
+        ).generate_info()
 
     def generate(self, banner_id: Optional[int] = 1):
         return self.generated_data
