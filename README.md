@@ -11,12 +11,18 @@ import json
 import asyncio
 from enkard.utils.create_banner_one import generationOne
 from enka import GenshinClient, gi
-from enkard.encbanner import CreateBanner
+from enkard.encbanner import CreateBanner, GenrateInfo
 
 async def main() -> None:
     async with GenshinClient(gi.Language.ENGLISH) as client:
         response = await client.fetch_showcase(1817389136)
         data = response.model_dump()
+
+        #to generate user info
+        response =GenrateInfo(data=data).generate()
+        with open("user_info.json", "w", encoding="utf-8") as f:
+                    json.dump(response, f, indent=4, ensure_ascii=False)
+        #to generate player card
         response = CreateBanner(data=data, akasha=True, custom_image={"Skirk":"https://skirk.png"}).generate()
         with open("test_result.json", "w", encoding="utf-8") as f:
                     json.dump(response, f, indent=4, ensure_ascii=False)
@@ -31,25 +37,6 @@ async def main() -> None:
 asyncio.run(main())
 #custom image - {char1:https..,char2:https...}
 #akasha - check test_result.json i havnt added it in card
-```
-
-```python
-#use to get basic player data
-import json
-import asyncio
-from enkard.utils.create_banner_one import generationOne
-from enka import GenshinClient, gi
-from enkard.encbanner import GenrateInfo
-
-async def main() -> None:
-    async with GenshinClient(gi.Language.ENGLISH) as client:
-        response = await client.fetch_showcase(1817389136)
-        data = response.model_dump()
-        response =GenrateInfo(data=data).generate()
-        with open("test_result.json", "w", encoding="utf-8") as f:
-                    json.dump(response, f, indent=4, ensure_ascii=False)
-
-asyncio.run(main())
 ```
 
 ### Template Example
